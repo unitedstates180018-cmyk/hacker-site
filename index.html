@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK OSINT ULTRA PRO MAX</title>
+
+<!-- ADSENSE (PASTE YOUR ADSENSE CODE HERE LATER) -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+crossorigin="anonymous"></script>
+-->
+
+<style>
+body{
+background:black;
+color:#00ffcc;
+font-family:monospace;
+text-align:center;
+margin:0;
+padding:0;
+overflow:auto;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+h1{
+text-shadow:0 0 25px #00ffcc;
+margin-top:20px;
+}
+
+.box{
+border:1px solid #00ffcc;
+padding:15px;
+margin:15px;
+border-radius:12px;
+box-shadow:0 0 25px #00ffcc;
+background:rgba(0,0,0,0.85);
+}
+
+input{
+padding:12px;
+width:90%;
+background:black;
+border:1px solid #00ffcc;
+color:#00ffcc;
+margin:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+background:#00ffcc;
+border:none;
+font-weight:bold;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
+
+#terminal{
+text-align:left;
+height:220px;
+overflow:auto;
+border:1px solid #00ffcc;
+padding:10px;
+margin-top:20px;
+}
+
+#main{display:none;padding-bottom:120px;}
+
+.scoreBox{font-size:18px;margin-bottom:10px;}
+.god{background:red;color:white;margin-top:10px;}
+
+.loader{width:100%;background:#111;border:1px solid #00ffcc;margin-top:10px;}
+.bar{width:0%;height:10px;background:#00ffcc;}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<h1>☠ DARK OSINT ULTRA PRO MAX ☠</h1>
+
+<div class="box" id="loginBox">
+<h2>Secure Login</h2>
+
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">ENTER</button>
+
+<div>👤 admin | 🔑 1234</div>
+<div>👁 Online: <span id="online">1</span></div>
+</div>
+
+<div id="main">
+
+<div class="box">
+<div class="scoreBox">⭐ SCORE: <span id="score">0</span></div>
+<button class="god" onclick="godMode()">😈 GOD MODE</button>
+<button class="god" onclick="supreme()">👑 SUPREME MODE</button>
+</div>
+
+<!-- ADSENSE BOX -->
+<div class="box">
+<h3>🔥 Sponsor</h3>
+<p>Ads show here after Adsense approval</p>
+</div>
+
+<div class="box">
+<h2>OSINT SEARCH</h2>
+<input type="text" id="search" placeholder="Enter username/email/phone">
+<button onclick="startHack()">SCAN TARGET</button>
+
+<div class="loader"><div class="bar" id="bar"></div></div>
+<div id="terminal"></div>
+</div>
+
+<div class="box">
+<h2>📍 LIVE LOCATION</h2>
+<iframe id="map" width="100%" height="250" style="border:0;"></iframe>
+</div>
+
+<div class="box">
+<h2>📱 WhatsApp Tracker</h2>
+<input type="text" id="wa" placeholder="Enter number">
+<button onclick="waTrack()">TRACK</button>
+<div id="waResult"></div>
+</div>
+
+<div class="box">
+<h2>✈ Telegram Tracker</h2>
+<input type="text" id="tg" placeholder="Enter username">
+<button onclick="tgTrack()">SCAN</button>
+<div id="tgResult"></div>
+</div>
+
+</div>
+
+<audio id="voice">
+<source src="https://www.soundjay.com/buttons/beep-07.wav">
+</audio>
+
+<script>
+// matrix bg
+let canvas=document.getElementById("matrix");
+let ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+let letters="01".split("");
+let fontSize=14;
+let columns=canvas.width/fontSize;
+let drops=[];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#0f0";
+ctx.font=fontSize+"px monospace";
+for(let i=0;i<drops.length;i++){
+let text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+drops[i]++;
+}}
+setInterval(draw,33);
+
+// online counter
+let online=1;
+setInterval(()=>{
+online+=Math.floor(Math.random()*3);
+document.getElementById("online").innerText=online;
+},3000);
+
+// score save
+let score=localStorage.getItem("score") || 0;
+document.getElementById("score").innerText=score;
+function saveScore(){
+localStorage.setItem("score",score);
+document.getElementById("score").innerText=score;
+}
+
+// login
+function login(){
+if(user.value=="admin" && pass.value=="1234"){
+voice.play();
+loginBox.style.display="none";
+main.style.display="block";
+getIP();
+}else alert("Wrong login");
+}
+
+// ip
+function getIP(){
+fetch("https://ipapi.co/json/")
+.then(r=>r.json())
+.then(d=>{
+terminal.innerHTML+=`IP: ${d.ip}<br>City: ${d.city}<br>Country: ${d.country_name}<br><br>`;
+map.src=`https://www.google.com/maps?q=${d.latitude},${d.longitude}&output=embed`;
+});
+}
+
+// scan
+function startHack(){
+voice.play();
+let target=search.value;
+terminal.innerHTML="";
+let bar=document.getElementById("bar");
+let width=0;
+
+let load=setInterval(()=>{
+if(width>=100){clearInterval(load);}
+else{width+=5;bar.style.width=width+"%";}
+},100);
+
+let lines=[
+"Initializing engine...",
+"Connecting server...",
+"Scanning target...",
+"Target Found: "+target,
+"Downloading data...",
+"Scan complete ✔"
+];
+
+let i=0;
+let inter=setInterval(()=>{
+if(i<lines.length){
+terminal.innerHTML+=lines[i]+"<br>";
+i++;
+}else{
+clearInterval(inter);
+score=parseInt(score)+10;
+saveScore();
+}
+},500);
+}
+
+// demo tools
+function waTrack(){
+voice.play();
+waResult.innerHTML="Tracking success ✔";
+score=parseInt(score)+5; saveScore();
+}
+function tgTrack(){
+voice.play();
+tgResult.innerHTML="Telegram ID found ✔";
+score=parseInt(score)+5; saveScore();
+}
+
+// GOD MODE
+function godMode(){
+voice.play();
+score=parseInt(score)+50; saveScore();
+terminal.innerHTML+="<br>😈 GOD MODE ACTIVE<br>";
+}
+
+// SUPREME MODE
+function supreme(){
+voice.play();
+score=parseInt(score)+100; saveScore();
+terminal.innerHTML+="<br>👑 SUPREME MODE UNLOCKED<br>ALL POWER ENABLED<br>";
+window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
