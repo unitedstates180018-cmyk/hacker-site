@@ -4,12 +4,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARK OSINT ULTRA PRO MAX</title>
 
-<!-- ADSENSE (PASTE YOUR ADSENSE CODE HERE LATER) -->
-<!--
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
-crossorigin="anonymous"></script>
--->
-
 <style>
 body{
 background:black;
@@ -106,10 +100,9 @@ margin-top:20px;
 <button class="god" onclick="supreme()">👑 SUPREME MODE</button>
 </div>
 
-<!-- ADSENSE BOX -->
 <div class="box">
 <h3>🔥 Sponsor</h3>
-<p>Ads show here after Adsense approval</p>
+<p>Ads show here</p>
 </div>
 
 <div class="box">
@@ -142,12 +135,8 @@ margin-top:20px;
 
 </div>
 
-<audio id="voice">
-<source src="https://www.soundjay.com/buttons/beep-07.wav">
-</audio>
-
 <script>
-// matrix bg
+// MATRIX EFFECT
 let canvas=document.getElementById("matrix");
 let ctx=canvas.getContext("2d");
 canvas.height=window.innerHeight;
@@ -189,7 +178,6 @@ document.getElementById("score").innerText=score;
 // login
 function login(){
 if(user.value=="admin" && pass.value=="1234"){
-voice.play();
 loginBox.style.display="none";
 main.style.display="block";
 getIP();
@@ -208,7 +196,6 @@ map.src=`https://www.google.com/maps?q=${d.latitude},${d.longitude}&output=embed
 
 // scan
 function startHack(){
-voice.play();
 let target=search.value;
 terminal.innerHTML="";
 let bar=document.getElementById("bar");
@@ -243,30 +230,27 @@ saveScore();
 
 // demo tools
 function waTrack(){
-voice.play();
 waResult.innerHTML="Tracking success ✔";
 score=parseInt(score)+5; saveScore();
 }
 function tgTrack(){
-voice.play();
 tgResult.innerHTML="Telegram ID found ✔";
 score=parseInt(score)+5; saveScore();
 }
 
 // GOD MODE
 function godMode(){
-voice.play();
 score=parseInt(score)+50; saveScore();
 terminal.innerHTML+="<br>😈 GOD MODE ACTIVE<br>";
 }
 
 // SUPREME MODE
 function supreme(){
-voice.play();
 score=parseInt(score)+100; saveScore();
 terminal.innerHTML+="<br>👑 SUPREME MODE UNLOCKED<br>ALL POWER ENABLED<br>";
 window.scrollTo(0,document.body.scrollHeight);
 }
 </script>
+
 </body>
 </html>
